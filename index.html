@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ====== RESET ====== */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:linear-gradient(135deg,#1f1c2c,#928dab);color:#fff;scroll-behavior:smooth;transition:0.5s;}
+    a{text-decoration:none;}
+
+    /* ====== NAVBAR ====== */
+    header{position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:rgba(0,0,0,0.6);backdrop-filter:blur(12px);}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:15px 50px;}
+    nav h2{font-size:24px;font-weight:800;color:#ff8c00;letter-spacing:1px;}
+    nav ul{display:flex;list-style:none;}
+    nav ul li{margin-left:25px;}
+    nav ul li a{color:#fff;padding:8px 15px;border-radius:8px;transition:0.3s;font-weight:500;}
+    nav ul li a:hover,nav ul li a.active{background:#ff8c00;box-shadow:0 0 10px #ff8c00;}
+
+    /* ====== HERO ====== */
+    .hero{height:100vh;display:flex;justify-content:space-between;align-items:center;
+      padding:120px 50px 50px;}
+    .hero-text{flex:1;animation:fadeIn 2s ease;}
+    .hero-text h1{font-size:55px;font-weight:800;margin-bottom:20px;
+      background:linear-gradient(45deg,#ff8c00,#ff0080);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .hero-text p{font-size:20px;margin-bottom:25px;max-width:600px;line-height:1.6;}
+    .hero-text .btn{background:linear-gradient(45deg,#ff8c00,#ff0080);
+      color:#fff;padding:14px 28px;border-radius:10px;font-size:18px;font-weight:600;
+      box-shadow:0 0 15px rgba(255,140,0,0.6);transition:0.3s;}
+    .hero-text .btn:hover{transform:translateY(-5px);box-shadow:0 0 25px #ff0080;}
+    .hero-img img{width:300px;border-radius:50%;border:6px solid #ff8c00;
+      box-shadow:0 0 30px rgba(255,140,0,0.8);animation:float 3s infinite alternate;}
+
+    /* ====== SECTIONS ====== */
+    section{padding:90px 50px;}
+    section h2{text-align:center;font-size:36px;margin-bottom:40px;
+      background:linear-gradient(45deg,#ff8c00,#ff0080);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+    /* ====== SKILLS ====== */
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;}
+    .skill-card{background:rgba(255,255,255,0.1);padding:30px;text-align:center;
+      border-radius:15px;backdrop-filter:blur(10px);transition:0.3s;box-shadow:0 0 15px rgba(0,0,0,0.2);}
+    .skill-card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 0 25px #ff8c00;}
+    .skill-card i{font-size:45px;margin-bottom:15px;background:linear-gradient(45deg,#ff8c00,#ff0080);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .skill-card h3{font-size:20px;}
+
+    /* ====== PROJECTS ====== */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+    .project{background:rgba(255,255,255,0.1);padding:25px;border-radius:15px;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);transition:0.3s;backdrop-filter:blur(10px);}
+    .project:hover{transform:scale(1.05);box-shadow:0 0 25px #ff0080;}
+    .project h3{margin-bottom:10px;color:#ff8c00;}
+
+    /* ====== CERTIFICATIONS ====== */
+    .certifications {
+      padding: 60px 0;
+      background: rgba(255,255,255,0.07);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255,140,0,0.15);
+      margin: 40px 0;
+    }
+    .certification-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .cert-card {
+      background: rgba(255,255,255,0.13);
+      border-radius: 16px;
+      box-shadow: 0 0 18px #ff8c00a0;
+      padding: 24px;
+      width: 320px;
+      text-align: center;
+      transition: 0.3s;
+      position: relative;
+    }
+    .cert-card:hover {
+      transform: scale(1.04) rotate(-1deg);
+      box-shadow: 0 0 30px #ff0080a0;
+    }
+    .cert-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 10px #ff8c00a0;
+    }
+    .cert-card h4 {
+      color: #ff8c00;
+      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .cert-card p {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+    .cert-card a {
+      display: inline-block;
+      background: linear-gradient(45deg,#ff8c00,#ff0080);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 10px #ff8c00a0;
+      margin-top: 8px;
+      transition: 0.3s;
+    }
+    .cert-card a:hover {
+      box-shadow: 0 0 20px #ff0080a0;
+      transform: translateY(-3px);
+    }
+
+    /* ====== RESUME ====== */
+    .resume{text-align:center;}
+    .resume a{background:linear-gradient(45deg,#ff8c00,#ff0080);padding:14px 32px;
+      border-radius:10px;font-size:18px;font-weight:600;color:#fff;box-shadow:0 0 20px rgba(255,140,0,0.7);}
+    .resume a:hover{box-shadow:0 0 30px #ff0080;}
+
+    /* ====== CONTACT ====== */
+    .contact{text-align:center;}
+    .contact p{margin:12px 0;font-size:20px;}
+    .contact a{color:#ff8c00;font-weight:600;}
+
+    /* ====== FOOTER ====== */
+    footer{text-align:center;padding:20px;background:rgba(0,0,0,0.7);}
+
+    /* ====== DARK MODE ====== */
+    body.dark{background:linear-gradient(135deg,#000000,#2c3e50);color:#eee;}
+    body.dark nav h2{color:#ff0080;}
+    body.dark .skill-card:hover{box-shadow:0 0 25px #ff0080;}
+    body.dark .project:hover{box-shadow:0 0 25px #ff8c00;}
+
+    .toggle-btn{position:fixed;top:20px;right:20px;background:#ff8c00;color:#fff;
+      border:none;padding:10px 15px;border-radius:50%;cursor:pointer;box-shadow:0 0 15px rgba(0,0,0,0.4);}
+    .toggle-btn:hover{background:#ff0080;}
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-20px);}}
+  </style>
+</head>
+<body>
+
+  <!-- Toggle Dark Mode -->
+  <button class="toggle-btn" onclick="toggleMode()"><i class="fa-solid fa-moon"></i></button>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h2>MyPortfolio</h2>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Hello, I'm Manish Kumar </h1>
+      <p>BCA Student at LPU | Full-Stack Developer | Passionate about scalable apps & AI-driven tech.</p>
+      <a href="#resume" class="btn">Download Resume</a>
+    </div>
+    <div class="hero-img">
+      <img src="manish.png" alt="Profile Picture">
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills & Technologies</h2>
+    <div class="skills">
+<div class="skill-card"><i class="fa-brands fa-c"></i><h3>C</h3></div>
+      <div class="skill-card"><i class="fa-solid fa-code"></i><h3>C++</h3></div>
+      <div class="skill-card"><i class="fa-brands fa-html5"></i><h3>HTML5</h3></div>
+       
+       
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      
+         
+        </div>
+        <div class="project">
+          <h3>Job Portal (Web)</h3>
+          <p> Console Based Job Application in CPP. Explore job listings, apply for jobs, and manage your profile.</p>
+          <a href="https://github.com/Manishkumar-47/Job-portal" target="_blank" rel="noopener" onclick="window.open(this.href, 'chrome', ''); return false;" class="btn" style="display:inline-block;margin-top:10px;">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="certifications">
+    <h2 style="text-align:center; font-size:2.2rem; color:#ff8c00; margin-bottom:10px;">Certifications</h2>
+    <div class="certification-cards">
+      <div class="cert-card">
+  <img src="Gemini_Generated_Image_h0s2x9h0s2x9h0s2.png" alt="AI Certificate Cover Photo" style="margin-bottom:10px;">
+  <h4>Crash Course in Artificial Intelligence</h4>
+  <p>G L A</p>
+  <a href="python.pdf" target="_blank">View Certificate</a>
+      </div>
+      <div class="cert-card">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Python Certificate">
+        <h4>Python Essential 1</h4>
+        <p>Coursera</p>
+        <a href="manish 12.jpg" target="_blank">View Certificate PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume" class="resume">
+    <h2>Resume</h2>
+    <a href="manish1.pdf" download>📥 Download Resume</a>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>📞 +91 7079832932</p>
+    <p>📧 <a href="mailto:manishbosssamastipur@gmail.com">manishbosssamastipur@gmail.com</a></p>
+    <p>🔗 <a href="https://www.linkedin.com/in/manishkumar900/">LinkedIn</a></p>
+    <p>🐱 <a href="https://github.com/Manishkumar-47">GitHub</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Manish Kumar | Crafted with ❤️</p>
+  </footer>
+
+  <!-- JS for Active Menu + Dark Mode -->
+  <script>
+    const links=document.querySelectorAll("nav ul li a");
+    window.addEventListener("scroll",()=>{
+      let fromTop=window.scrollY+100;
+      links.forEach(link=>{
+        let section=document.querySelector(link.getAttribute("href"));
+        if(section.offsetTop<=fromTop && section.offsetTop+section.offsetHeight>fromTop){
+          links.forEach(l=>l.classList.remove("active"));
+          link.classList.add("active");
+        }
+      });
+    });
+
+    function toggleMode(){
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+</body>
+</html>
